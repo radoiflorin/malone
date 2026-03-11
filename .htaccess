@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep direct /public access untouched.
+    RewriteRule ^public/ - [L]
+
+    # Route everything else through /public while preserving the path.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+
+    # Root URL -> /public/
+    RewriteRule ^$ public/ [L]
+</IfModule>
